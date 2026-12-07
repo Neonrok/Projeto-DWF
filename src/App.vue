@@ -1,11 +1,21 @@
-<script setup></script>
+<script>
+import { RouterLink, RouterView } from 'vue-router'
+
+export default {
+  components: { RouterLink, RouterView },
+}
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <header>
+    <nav>
+      <RouterLink :to="{ name: Home }">Inicio</RouterLink>
+      <RouterLink :to="{ name: profileForm }">Perfil de Risco</RouterLink>
+      <RouterLink :to="{ name: market }">Mercado Real</RouterLink>
+      <RouterLink :to="{ name: conquistas }">Conquistas</RouterLink>
+    </nav>
+  </header>
+  <RouterView />
 </template>
 
-<style scoped></style>
+<style></style>
