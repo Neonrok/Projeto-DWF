@@ -1,0 +1,47 @@
+{
+  "achievements": [
+    {
+      "id": "primeiro_passo",
+      "name": "Primeiro passo",
+      "description": "Completa o teste de risco",
+      "rarity": "Comum"
+    },
+    {
+      "id": "explorador",
+      "name": "Explorador",
+      "description": "Consulta todos os ativos do mercado",
+      "rarity": "Comum"
+    },
+    {
+      "id": "leitor_curioso",
+      "name": "Leitor curioso",
+      "description": "Lê 3 artigos de literacia",
+      "rarity": "Raro"
+    },
+    {
+      "id": "diversificador",
+      "name": "Diversificador",
+      "description": "Monta uma carteira com 3 ou mais ativos e nenhum acima de 50%",
+      "rarity": "Épico"
+    },
+    {
+      "id": "mente_fria",
+      "name": "Mente fria",
+      "description": "Acerta as 4 perguntas de literacia à primeira",
+      "rarity": "Lendário"
+    }
+  ],
+  "titles": [
+    { "id": "aprendiz", "minimumXp": 0, "name": "Aprendiz" },
+    { "id": "poupador", "minimumXp": 300, "name": "Poupador" },
+    { "id": "investidor", "minimumXp": 800, "name": "Investidor" },
+    { "id": "mestre", "minimumXp": 1500, "name": "Mestre" }
+  ],
+  "progress": [
+    {
+      "id": "current",
+      "xp": 0,
+      "unlockedAchievements": []
+    }
+  ]
+}
