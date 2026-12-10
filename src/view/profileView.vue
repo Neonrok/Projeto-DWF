@@ -1,5 +1,5 @@
 <template>
-  <div></div>
+  <p>hello</p>
 </template>
 
 <script></script>
