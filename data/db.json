@@ -40,8 +40,17 @@
   "progress": [
     {
       "id": "current",
-      "xp": 0,
       "unlockedAchievements": []
+    }
+  ],
+  "users": [
+    {
+      "id": "current",
+      "name": "Utilizador",
+      "photo": null,
+      "level": 1,
+      "xp": 0,
+      "latestAchievements": []
     }
   ]
 }

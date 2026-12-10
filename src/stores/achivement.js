@@ -1,22 +1,23 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { get, patch } from '@/api/api'
+import { useUsersStore } from '@/stores/users'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'
 
 export const useAchievementStore = defineStore('achievement', () => {
-  const xp = ref(0)
+  const usersStore = useUsersStore()
   const achievements = ref([])
   const titles = ref([])
   const unlockedAchievements = ref([])
   const isLoading = ref(false)
   const error = ref('')
 
-  const level = computed(() => Math.floor(xp.value / 100) + 1)
+  const level = computed(() => usersStore.level)
   const title = computed(() =>
     titles.value.reduce(
       (currentTitle, titleOption) =>
-        xp.value >= titleOption.minimumXp ? titleOption.name : currentTitle,
+        usersStore.xp >= titleOption.minimumXp ? titleOption.name : currentTitle,
       'Aprendiz',
     ),
   )
@@ -36,17 +37,15 @@ export const useAchievementStore = defineStore('achievement', () => {
       if (!Array.isArray(achievementData) || !Array.isArray(titleData)) {
         throw new Error('A API devolveu dados inválidos para conquistas ou títulos.')
       }
-      if (
-        !progressData ||
-        !Number.isFinite(Number(progressData.xp)) ||
-        !Array.isArray(progressData.unlockedAchievements)
-      ) {
+      if (!progressData || !Array.isArray(progressData.unlockedAchievements)) {
         throw new Error('A API devolveu dados inválidos para o progresso.')
+      }
+      if (!usersStore.user || usersStore.error) {
+        throw new Error(usersStore.error || 'Não foi possível carregar o perfil do utilizador.')
       }
 
       achievements.value = achievementData
       titles.value = titleData
-      xp.value = Number(progressData.xp)
       unlockedAchievements.value = progressData.unlockedAchievements
     } catch (requestError) {
       error.value =
@@ -60,26 +59,22 @@ export const useAchievementStore = defineStore('achievement', () => {
 
   async function saveProgress(progress) {
     const updatedProgress = await patch(API_BASE_URL, 'progress/current', progress)
-    xp.value = Number(updatedProgress.xp)
     unlockedAchievements.value = updatedProgress.unlockedAchievements
   }
 
   async function addXp(amount) {
-    const updatedXp = xp.value + Number(amount)
-    await saveProgress({ xp: updatedXp, unlockedAchievements: unlockedAchievements.value })
+    await usersStore.addXp(amount)
   }
 
   async function unlockAchievement(id) {
     if (!unlockedAchievements.value.includes(id)) {
       await saveProgress({
-        xp: xp.value,
         unlockedAchievements: [...unlockedAchievements.value, id],
       })
     }
   }
 
   return {
-    xp,
     achievements,
     titles,
     unlockedAchievements,
