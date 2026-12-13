@@ -75,21 +75,23 @@
   </main>
 </template>
 
-<script setup>
-import { storeToRefs } from 'pinia'
+<script>
+import { mapState } from 'pinia'
 import { useAchievementStore } from '@/stores/achivement'
 import { useUsersStore } from '@/stores/users'
 
-const achievementStore = useAchievementStore()
-const usersStore = useUsersStore()
-const {
-  achievements,
-  titles,
-  unlockedAchievements,
-  title,
-  totalAchievements,
-  isLoading,
-  error,
-} = storeToRefs(achievementStore)
-const { xp, level } = storeToRefs(usersStore)
+export default {
+  computed: {
+    ...mapState(useAchievementStore, [
+      'achievements',
+      'titles',
+      'unlockedAchievements',
+      'title',
+      'totalAchievements',
+      'isLoading',
+      'error',
+    ]),
+    ...mapState(useUsersStore, ['xp', 'level']),
+  },
+}
 </script>

@@ -44,33 +44,33 @@
   </main>
 </template>
 
-<script setup>
-import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
+<script>
+import { mapState } from 'pinia'
 import { useAchievementStore } from '@/stores/achivement'
 import { useUsersStore } from '@/stores/users'
 
-const usersStore = useUsersStore()
-const { user, xp, level, isLoading, error } = storeToRefs(usersStore)
-const achievementStore = useAchievementStore()
-const {
-  achievements,
-  unlockedAchievements,
-  isLoading: achievementsLoading,
-  error: achievementsError,
-} = storeToRefs(achievementStore)
+export default {
+  computed: {
+    ...mapState(useUsersStore, ['user', 'xp', 'level', 'isLoading', 'error']),
+    ...mapState(useAchievementStore, {
+      achievements: 'achievements',
+      unlockedAchievements: 'unlockedAchievements',
+      achievementsLoading: 'isLoading',
+      achievementsError: 'error',
+    }),
+    unlockedAchievementDetails() {
+      const achievementsById = new Map(
+        this.achievements.map((achievement) => [achievement.id, achievement]),
+      )
 
-const unlockedAchievementDetails = computed(() => {
-  const achievementsById = new Map(
-    achievements.value.map((achievement) => [achievement.id, achievement]),
-  )
-
-  return unlockedAchievements.value
-    .slice()
-    .reverse()
-    .map((id) => achievementsById.get(id))
-    .filter(Boolean)
-})
+      return this.unlockedAchievements
+        .slice()
+        .reverse()
+        .map((id) => achievementsById.get(id))
+        .filter(Boolean)
+    },
+  },
+}
 </script>
 
 <style scoped>

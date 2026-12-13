@@ -1,76 +1,70 @@
-import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { del, get, patch, post } from '@/api/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'
 const USERS_ENDPOINT = 'users'
 
-export const useUsersStore = defineStore('users', () => {
-  const user = ref(null)
-  const isLoading = ref(false)
-  const error = ref('')
+export const useUsersStore = defineStore('users', {
+  state: () => ({
+    user: null,
+    isLoading: false,
+    error: '',
+  }),
 
-  const xp = computed(() => Number(user.value?.xp ?? 0))
-  const level = computed(() => Math.floor(xp.value / 100) + 1)
+  getters: {
+    xp: (state) => Number(state.user?.xp ?? 0),
+    level() {
+      return Math.floor(this.xp / 100) + 1
+    },
+  },
 
-  async function getUser(id = 'current') {
-    isLoading.value = true
-    error.value = ''
+  actions: {
+    async getUser(id = 'current') {
+      this.isLoading = true
+      this.error = ''
 
-    try {
-      user.value = await get(API_BASE_URL, `${USERS_ENDPOINT}/${id}`)
-      return user.value
-    } catch (requestError) {
-      error.value =
-        requestError instanceof Error
-          ? requestError.message
-          : 'Não foi possível carregar o perfil do utilizador.'
-    } finally {
-      isLoading.value = false
-    }
-  }
+      try {
+        this.user = await get(API_BASE_URL, `${USERS_ENDPOINT}/${id}`)
+        return this.user
+      } catch (requestError) {
+        this.error =
+          requestError instanceof Error
+            ? requestError.message
+            : 'Não foi possível carregar o perfil do utilizador.'
+      } finally {
+        this.isLoading = false
+      }
+    },
 
-  async function postUser(userData) {
-    return post(API_BASE_URL, USERS_ENDPOINT, userData)
-  }
+    async postUser(userData) {
+      return post(API_BASE_URL, USERS_ENDPOINT, userData)
+    },
 
-  async function patchUser(id, userData) {
-    const updatedUser = await patch(API_BASE_URL, `${USERS_ENDPOINT}/${id}`, userData)
-    if (String(user.value?.id) === String(id)) {
-      user.value = updatedUser
-    }
-    return updatedUser
-  }
+    async patchUser(id, userData) {
+      const updatedUser = await patch(API_BASE_URL, `${USERS_ENDPOINT}/${id}`, userData)
+      if (String(this.user?.id) === String(id)) {
+        this.user = updatedUser
+      }
+      return updatedUser
+    },
 
-  async function addXp(amount) {
-    if (!user.value) {
-      throw new Error('O perfil do utilizador ainda não foi carregado.')
-    }
+    async addXp(amount) {
+      if (!this.user) {
+        throw new Error('O perfil do utilizador ainda não foi carregado.')
+      }
 
-    const updatedXp = xp.value + Number(amount)
-    return patchUser(user.value.id, {
-      xp: updatedXp,
-      level: Math.floor(updatedXp / 100) + 1,
-    })
-  }
+      const updatedXp = this.xp + Number(amount)
+      return this.patchUser(this.user.id, {
+        xp: updatedXp,
+        level: Math.floor(updatedXp / 100) + 1,
+      })
+    },
 
-  async function deleteUser(id) {
-    await del(API_BASE_URL, `${USERS_ENDPOINT}/${id}`)
-    if (String(user.value?.id) === String(id)) {
-      user.value = null
-    }
-  }
-
-  return {
-    user,
-    xp,
-    level,
-    isLoading,
-    error,
-    getUser,
-    postUser,
-    patchUser,
-    addXp,
-    deleteUser,
-  }
+    async deleteUser(id) {
+      await del(API_BASE_URL, `${USERS_ENDPOINT}/${id}`)
+      if (String(this.user?.id) === String(id)) {
+        this.user = null
+      }
+    },
+  },
 })
