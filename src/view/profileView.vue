@@ -21,27 +21,56 @@
         <div class="sechead">
           <div><h2 class="d">Últimas conquistas alcançadas</h2></div>
         </div>
-        <div v-if="user.latestAchievements.length" class="grid gA">
+        <p v-if="achievementsLoading" class="msg" role="status">
+          A carregar conquistas...
+        </p>
+        <p v-else-if="achievementsError" class="warn" role="alert">
+          {{ achievementsError }}
+        </p>
+        <div v-else-if="unlockedAchievementDetails.length" class="grid gA">
           <article
-            v-for="achievement in user.latestAchievements"
+            v-for="achievement in unlockedAchievementDetails"
             :key="achievement.id"
             class="card"
           >
-            {{ achievement.name }}
+            <h3 class="d">{{ achievement.name }}</h3>
+            <p>{{ achievement.description }}</p>
+            <span class="tag line">{{ achievement.rarity }}</span>
           </article>
         </div>
-        <p v-else class="msg">Ainda não há conquistas alcançadas.</p>
+        <p v-else class="msg">Não tens nenhuma conquista desbloqueada.</p>
       </section>
     </section>
   </main>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useAchievementStore } from '@/stores/achivement'
 import { useUsersStore } from '@/stores/users'
 
 const usersStore = useUsersStore()
 const { user, xp, level, isLoading, error } = storeToRefs(usersStore)
+const achievementStore = useAchievementStore()
+const {
+  achievements,
+  unlockedAchievements,
+  isLoading: achievementsLoading,
+  error: achievementsError,
+} = storeToRefs(achievementStore)
+
+const unlockedAchievementDetails = computed(() => {
+  const achievementsById = new Map(
+    achievements.value.map((achievement) => [achievement.id, achievement]),
+  )
+
+  return unlockedAchievements.value
+    .slice()
+    .reverse()
+    .map((id) => achievementsById.get(id))
+    .filter(Boolean)
+})
 </script>
 
 <style scoped>

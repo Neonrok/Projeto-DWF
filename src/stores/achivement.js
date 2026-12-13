@@ -4,6 +4,7 @@ import { get, patch } from '@/api/api'
 import { useUsersStore } from '@/stores/users'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'
+const UNLOCKED_ACHIEVEMENTS_STORAGE_KEY = 'payquest.unlockedAchievements'
 
 export const useAchievementStore = defineStore('achievement', () => {
   const usersStore = useUsersStore()
@@ -44,6 +45,10 @@ export const useAchievementStore = defineStore('achievement', () => {
         throw new Error(usersStore.error || 'Não foi possível carregar o perfil do utilizador.')
       }
 
+      localStorage.setItem(
+        UNLOCKED_ACHIEVEMENTS_STORAGE_KEY,
+        JSON.stringify(progressData.unlockedAchievements),
+      )
       achievements.value = achievementData
       titles.value = titleData
       unlockedAchievements.value = progressData.unlockedAchievements
@@ -59,6 +64,10 @@ export const useAchievementStore = defineStore('achievement', () => {
 
   async function saveProgress(progress) {
     const updatedProgress = await patch(API_BASE_URL, 'progress/current', progress)
+    localStorage.setItem(
+      UNLOCKED_ACHIEVEMENTS_STORAGE_KEY,
+      JSON.stringify(updatedProgress.unlockedAchievements),
+    )
     unlockedAchievements.value = updatedProgress.unlockedAchievements
   }
 

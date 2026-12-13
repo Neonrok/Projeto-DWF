@@ -1,9 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
-import './assets/css/variables.css'
-import './assets/css/base.css'
-import './assets/css/components.css'
+import './assets/css/main.css'
 import App from './App.vue'
 import router from './router'
 
