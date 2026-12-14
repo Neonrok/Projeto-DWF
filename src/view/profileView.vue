@@ -72,15 +72,3 @@ export default {
   },
 }
 </script>
-
-<style scoped>
-.photo-placeholder {
-  display: grid;
-  width: 120px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px dashed var(--mute);
-  border-radius: 50%;
-  color: var(--mute);
-}
-</style>

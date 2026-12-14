@@ -32,10 +32,26 @@
     }
   ],
   "titles": [
-    { "id": "aprendiz", "minimumXp": 0, "name": "Aprendiz" },
-    { "id": "poupador", "minimumXp": 300, "name": "Poupador" },
-    { "id": "investidor", "minimumXp": 800, "name": "Investidor" },
-    { "id": "mestre", "minimumXp": 1500, "name": "Mestre" }
+    {
+      "id": "aprendiz",
+      "minimumXp": 0,
+      "name": "Aprendiz"
+    },
+    {
+      "id": "poupador",
+      "minimumXp": 300,
+      "name": "Poupador"
+    },
+    {
+      "id": "investidor",
+      "minimumXp": 800,
+      "name": "Investidor"
+    },
+    {
+      "id": "mestre",
+      "minimumXp": 1500,
+      "name": "Mestre"
+    }
   ],
   "progress": [
     {
@@ -45,12 +61,15 @@
   ],
   "users": [
     {
-      "id": "current",
-      "name": "Utilizador",
+      "name": "abba",
+      "passwordSalt": "5d3b94917e6b212c57ecffeeed09280b",
+      "passwordHash": "601a1a35830c8307a3e90ebf0fb4d6829f0b6ca95c0bcff32a79c4c49a9f3887",
       "photo": null,
       "level": 1,
       "xp": 0,
-      "latestAchievements": []
+      "latestAchievements": [],
+      "id": "BY6HkNmfEsY"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
