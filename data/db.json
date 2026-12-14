@@ -69,6 +69,16 @@
       "xp": 0,
       "latestAchievements": [],
       "id": "BY6HkNmfEsY"
+    },
+    {
+      "name": "neor",
+      "passwordSalt": "2389f0dc1ed4f5f60da3f43ddf3e2b7a",
+      "passwordHash": "08e9fefb02f5e44f6ee079d5f8ed9fb5f4ba9c89d7c9622e62acdfe4fcc52e4a",
+      "photo": null,
+      "level": 1,
+      "xp": 0,
+      "latestAchievements": [],
+      "id": "FYLb3QuPw84"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

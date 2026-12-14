@@ -60,14 +60,16 @@ async function loadAchievements() {
             v-else
             class="photo-placeholder account-avatar-placeholder"
             aria-label="Espaço reservado para fotografia"
-            >Fotografia</span>
+            >Fotografia</span
+          >
           <span class="account-info">
             <strong>{{ user.name }}</strong>
             <small>Nível {{ level }}</small>
           </span>
         </RouterLink>
-        <RouterLink v-else class="login-link" 
-        :to="{ name: 'profile' }" @click.prevent="openLogin">LogIn</RouterLink>
+        <div v-else class="login-link" :to="{ name: 'profile' }" @click.prevent="openLogin">
+          LogIn
+        </div>
       </header>
       <RouterView />
     </div>
