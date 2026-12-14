@@ -163,6 +163,12 @@ export const useUsersStore = defineStore('users', {
       this.error = ''
     },
 
+    signOut() {
+      this.user = null
+      this.error = ''
+      localStorage.removeItem(SESSION_STORAGE_KEY)
+    },
+
     async postUser(userData) {
       return post(API_BASE_URL, USERS_ENDPOINT, userData)
     },
