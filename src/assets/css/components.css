@@ -46,6 +46,98 @@
   padding: 36px 0;
 }
 
+.home-hero {
+  padding-top: 20px;
+}
+
+.sub {
+  max-width: 68ch;
+  margin: 0 0 20px;
+  color: var(--mute);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font: 700 15px Inter, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.ghost {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  counter-reset: step;
+}
+
+.steps .card::before {
+  display: block;
+  color: var(--red);
+  content: counter(step);
+  counter-increment: step;
+  font-family: Anton, Impact, sans-serif;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.card.link {
+  display: block;
+  text-decoration: none;
+}
+
+.card.link:hover {
+  border-color: var(--red);
+}
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 40px;
+  border-radius: 18px;
+  background: var(--red);
+  color: #fff;
+}
+
+.band h2 {
+  margin: 0;
+  color: #fff;
+}
+
+.band p {
+  margin: 6px 0 0;
+  color: #fff;
+}
+
+.band .btn {
+  border-color: #fff;
+  background: #fff;
+  color: #0a0a0a;
+}
+
 .sechead {
   display: flex;
   align-items: stretch;
@@ -133,6 +225,16 @@
   margin: 0;
   color: var(--mute);
   font-size: 14px;
+}
+
+.photo-placeholder {
+  display: grid;
+  width: 120px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed var(--mute);
+  border-radius: 50%;
+  color: var(--mute);
 }
 
 .grid {

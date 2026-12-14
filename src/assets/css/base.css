@@ -21,6 +21,11 @@ h1 {
   text-transform: uppercase;
 }
 
+h1 em {
+  color: var(--red);
+  font-style: normal;
+}
+
 h2 {
   margin: 0 0 6px;
   font-size: clamp(28px, 4vw, 40px);
@@ -51,4 +56,12 @@ h3 {
     animation: none !important;
     transition: none !important;
   }
+}
+
+footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 12px;
 }
